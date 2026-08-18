@@ -8,7 +8,7 @@ info=param.info;
 pmin = info.pmin - info.dpD/2;
 pmax = BIN.pressure(find(isfinite(BIN.temperature),1,'last')) + info.dpD/2;
 
-figure('Units','centimeters','Position',[1 1 18 18])
+figure('Units','centimeters','Position',[1 1 18 18], 'Visible','off')
 clf
 % set(gcf, 'PaperUnits', 'centimeters');
 % set(gcf, 'PaperSize', [29 20]);

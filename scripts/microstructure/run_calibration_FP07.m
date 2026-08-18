@@ -63,7 +63,7 @@ end
 
 %% Make plot
 if make_plot
-    figure('Units','centimeters','Position',[1 1 18 10])
+    figure('Units','centimeters','Position',[1 1 18 10], 'Visible','off');
     leg={};
 
     subplot(1,3,1) % Before calibration

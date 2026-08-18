@@ -78,7 +78,7 @@ if modify_cfg
             % Plot the pressure data
             minP=min(data_prof.P_slow);
 
-            figure
+            figure('Visible','off');
             plot(data_prof.tdate_slow,data_prof.P_slow);
             hold on
             plot([data_prof.tdate_slow(1),data_prof.tdate_slow(end)],[minP,minP],'-r');

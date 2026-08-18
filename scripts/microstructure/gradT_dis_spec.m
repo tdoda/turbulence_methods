@@ -393,7 +393,7 @@ if cont
 
     %% Plots
     if plt~=0         
-        fh=figure;
+        fh=figure('Visible','off');
         clf
         set(fh,'color','white','Units', 'Centimeters', 'Position', [0,0,16,8],...
             'PaperUnits', 'Centimeters', 'PaperSize', [16,8]);

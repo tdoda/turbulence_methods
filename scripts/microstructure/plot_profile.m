@@ -8,7 +8,7 @@ pplot = [info.pmin, max(SLOW.pressure,[],'omitnan')];
 
 
 % 1. Pressure time series
-figure('Units','centimeters','Position',[1 1 18 15])
+figure('Units','centimeters','Position',[1 1 18 15], 'Visible','off')
 
 clf
 subplot(4,4,[1 4])

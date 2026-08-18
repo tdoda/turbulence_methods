@@ -143,7 +143,7 @@ if make_plot
     if length(ind_prof_fast_plot)>1
 
         % Plot from S. Piccolroaz
-        figure
+        figure('Visible','off');
         set(gcf, 'Units', 'centimeters', 'Position', [1 1 20 8]);
         plot(ind_prof_fast_plot,data_prof.P_fast(ind_prof_fast_plot),'.-k'); hold on
         if isfield(data_prof,'C1_fast')
@@ -164,7 +164,7 @@ if make_plot
     indslow=data_prof.ind_prof_slow(1,kprof):data_prof.ind_prof_slow(2,kprof);
     indfast=data_prof.ind_prof_fast(1,kprof):data_prof.ind_prof_fast(2,kprof);
 
-    figure
+    figure('Visible','off');
 
     ax1=subplot(1,2,1);
     plot(data_prof.(param.CTD_T)(indslow),data_prof.P_slow_raw(indslow))
