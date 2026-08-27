@@ -93,6 +93,9 @@ if strcmp(param.info.prof_dir,'up')
     P_fast_corr = data_prof.P_fast_raw-press_atm;
     ind_prof_fast_plot=ind_prof_fast_x;
     ind_prof_slow_plot=ind_prof_slow_x*data_prof.fs_fast/data_prof.fs_slow;
+
+
+
 else % Downward profile
 
     if strcmp(param.atm_press_method,'min')

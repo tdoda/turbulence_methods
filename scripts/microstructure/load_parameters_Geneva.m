@@ -13,11 +13,13 @@ function [param] = load_parameters_Geneva(lakename,date,general_data_folder,dire
 %   param (structure): parameters specific to the campaign
 %
 % T. Doda, 06.12.2024
-% L. Noël du Payrat 17.08.2026 - Modification
+% L. Noël du Payrat 17.08.2026 - Modification, param.info.minKS and param.info.maxKS
+% L. Noël du Payrat 27.08.2026 - Decreased Minimim duration of a profile (30 to 10) and Minimum speed for profile detection (0.1 to 0.05), otherwise the profiles from 2026082526 were not detected.
+
 %% Default values
 
-param.info.mindur_detect = 30; % Minimim duration of a profile [s]
-param.info.minvel_detect=0.1; % Minimum speed for profile detection [m/s]
+param.info.mindur_detect = 10; %30% Minimim duration of a profile [s]
+param.info.minvel_detect=0.05; %0.1; % Minimum speed for profile detection [m/s]
 param.info.minKT = 1;
 param.info.fAA = 90; % ~90%*f_AA, where f_AA = 98 Hz
 %param.info.Tmethod = 'B'; % Options: 'B'=Batchelor; 'K'=Kraichnan
@@ -90,6 +92,25 @@ elseif strcmp(param.instrument,'microCTD')
     param.unit_Chl='ppb';
     param.unit_Turb='FTU';
     param.info.k_HP_cut = 0.5;
+else
+    error('Wrong instrument name')
+end
+
+%% Sensor configuration
+if strcmp(param.instrument,'VMP')
+    param.config.T1=true;
+    param.config.T2=true;
+    param.config.S1=true;
+    param.config.S2=true;
+    param.config.uC1=true;
+    param.config.uC2=true;
+elseif strcmp(param.instrument,'microCTD')
+    param.config.T1=true;
+    param.config.T2=true;
+    param.config.S1=true;
+    param.config.S2=false;
+    param.config.uC1=true;
+    param.config.uC2=false;
 else
     error('Wrong instrument name')
 end
@@ -707,8 +728,231 @@ elseif strcmp(date,'2026081213_DAT_035_D')
     param.SNname='310';
     param.info.prof_dir = 'down';
     param.atm_press_method= 'offset';
+%**************************************************************************
+%**************************************************************************
+% 20260819, morning with easterly wind, only down
+%**************************************************************************
+%**************************************************************************
 
+elseif strcmp(date,'20260819_DAT_036_D') 
+    param.folder = fullfile(general_data_folder,'20260819', 'Level0');
+    param.filename_list={'DAT_036'};
 
+    param.logbook = 'Logbook_20260819' ;
+
+    % Set P offset and sh probe sensitivity
+    % param.offset_P=-0.33;
+    % Use shear sensitivities specified in config file: 
+    param.cfgfile = 'SETUP_DOWN'; % without the extension .cfg
+
+    param.config.T1=true;
+    param.config.T2=true;
+    param.config.S1=true;
+    param.config.S2=false;
+    param.config.uC1=true;
+    param.config.uC2=false;
+
+    param.SNname='310';
+    param.info.prof_dir = 'down';
+    param.atm_press_method= 'offset';
+
+%**************************************************************************
+%**************************************************************************
+% 2026082526
+%**************************************************************************
+%**************************************************************************
+elseif strcmp(date,'2026082526_DAT_039_U') 
+    param.folder = fullfile(general_data_folder,'2026082526', 'Level0');
+    param.filename_list={'DAT_039'};
+
+    param.logbook = 'Logbook_2026082526' ;
+
+    % Set P offset and sh probe sensitivity
+    % param.offset_P=-0.33;
+    % Use shear sensitivities specified in config file: 
+    param.cfgfile = 'SETUP'; % without the extension .cfg
+
+    param.config.T1=true;
+    param.config.T2=true;
+    param.config.S1=true;
+    param.config.S2=false;
+    param.config.uC1=true;
+    param.config.uC2=false;
+
+    param.SNname='310';
+    param.info.prof_dir = 'up';
+    param.atm_press_method= 'cond';
+
+%**************************************************************************
+%**************************************************************************
+elseif strcmp(date,'2026082526_DAT_040_U') 
+    param.folder = fullfile(general_data_folder,'2026082526', 'Level0');
+    param.filename_list={'DAT_040'};
+
+    param.logbook = 'Logbook_2026082526' ;
+
+    % Set P offset and sh probe sensitivity
+    % param.offset_P=-0.33;
+    % Use shear sensitivities specified in config file: 
+    param.cfgfile = 'SETUP'; % without the extension .cfg
+
+    param.config.T1=true;
+    param.config.T2=true;
+    param.config.S1=true;
+    param.config.S2=false;
+    param.config.uC1=true;
+    param.config.uC2=false;
+
+    param.SNname='310';
+    param.info.prof_dir = 'up';
+    param.atm_press_method= 'cond';
+
+%**************************************************************************
+%**************************************************************************
+elseif strcmp(date,'2026082526_DAT_041_U') 
+    param.folder = fullfile(general_data_folder,'2026082526', 'Level0');
+    param.filename_list={'DAT_041'};
+
+    param.logbook = 'Logbook_2026082526' ;
+
+    % Set P offset and sh probe sensitivity
+    % param.offset_P=-0.33;
+    % Use shear sensitivities specified in config file: 
+    param.cfgfile = 'SETUP'; % without the extension .cfg
+
+    param.config.T1=true;
+    param.config.T2=true;
+    param.config.S1=true;
+    param.config.S2=false;
+    param.config.uC1=true;
+    param.config.uC2=false;
+
+    param.SNname='310';
+    param.info.prof_dir = 'up';
+    param.atm_press_method= 'cond';
+
+%**************************************************************************
+%**************************************************************************
+elseif strcmp(date,'2026082526_DAT_042_U') 
+    param.folder = fullfile(general_data_folder,'2026082526', 'Level0');
+    param.filename_list={'DAT_042'};
+
+    param.logbook = 'Logbook_2026082526' ;
+
+    % Set P offset and sh probe sensitivity
+    % param.offset_P=-0.33;
+    % Use shear sensitivities specified in config file: 
+    param.cfgfile = 'SETUP'; % without the extension .cfg
+
+    param.config.T1=true;
+    param.config.T2=true;
+    param.config.S1=true;
+    param.config.S2=false;
+    param.config.uC1=true;
+    param.config.uC2=false;
+
+    param.SNname='310';
+    param.info.prof_dir = 'up';
+    param.atm_press_method= 'cond';
+
+%**************************************************************************
+%**************************************************************************
+elseif strcmp(date,'2026082526_DAT_043_U') 
+    param.folder = fullfile(general_data_folder,'2026082526', 'Level0');
+    param.filename_list={'DAT_043'};
+
+    param.logbook = 'Logbook_2026082526' ;
+
+    % Set P offset and sh probe sensitivity
+    % param.offset_P=-0.33;
+    % Use shear sensitivities specified in config file: 
+    param.cfgfile = 'SETUP'; % without the extension .cfg
+
+    param.config.T1=true;
+    param.config.T2=true;
+    param.config.S1=true;
+    param.config.S2=false;
+    param.config.uC1=true;
+    param.config.uC2=false;
+
+    param.SNname='310';
+    param.info.prof_dir = 'up';
+    param.atm_press_method= 'cond';
+
+%**************************************************************************
+%**************************************************************************
+elseif strcmp(date,'2026082526_DAT_044_U') 
+    param.folder = fullfile(general_data_folder,'2026082526', 'Level0');
+    param.filename_list={'DAT_044'};
+
+    param.logbook = 'Logbook_2026082526' ;
+
+    % Set P offset and sh probe sensitivity
+    % param.offset_P=-0.33;
+    % Use shear sensitivities specified in config file: 
+    param.cfgfile = 'SETUP'; % without the extension .cfg
+
+    param.config.T1=true;
+    param.config.T2=true;
+    param.config.S1=true;
+    param.config.S2=false;
+    param.config.uC1=true;
+    param.config.uC2=false;
+
+    param.SNname='310';
+    param.info.prof_dir = 'up';
+    param.atm_press_method= 'cond';
+
+%**************************************************************************
+%**************************************************************************
+elseif strcmp(date,'2026082526_DAT_045_U') 
+    param.folder = fullfile(general_data_folder,'2026082526', 'Level0');
+    param.filename_list={'DAT_045'};
+
+    param.logbook = 'Logbook_2026082526' ;
+
+    % Set P offset and sh probe sensitivity
+    % param.offset_P=-0.33;
+    % Use shear sensitivities specified in config file: 
+    param.cfgfile = 'SETUP'; % without the extension .cfg
+
+    param.config.T1=true;
+    param.config.T2=true;
+    param.config.S1=true;
+    param.config.S2=false;
+    param.config.uC1=true;
+    param.config.uC2=false;
+
+    param.SNname='310';
+    param.info.prof_dir = 'up';
+    param.atm_press_method= 'cond';
+
+%**************************************************************************
+%**************************************************************************
+elseif strcmp(date,'2026082526_DAT_046_U') 
+    param.folder = fullfile(general_data_folder,'2026082526', 'Level0');
+    param.filename_list={'DAT_046'};
+
+    param.logbook = 'Logbook_2026082526' ;
+
+    % Set P offset and sh probe sensitivity
+    % param.offset_P=-0.33;
+    % Use shear sensitivities specified in config file: 
+    param.cfgfile = 'SETUP'; % without the extension .cfg
+
+    param.config.T1=true;
+    param.config.T2=true;
+    param.config.S1=true;
+    param.config.S2=false;
+    param.config.uC1=true;
+    param.config.uC2=false;
+
+    param.SNname='310';
+    param.info.prof_dir = 'up';
+    param.atm_press_method= 'cond';
+
+%**************************************************************************
+%**************************************************************************
 
 %**************************************************************************
 %**************************************************************************

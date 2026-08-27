@@ -110,7 +110,9 @@ if make_plot
         leg3{end+1}='T1';
     end
     if param.config.T2
-        p3(end+1)=plot(data_prof.(param.CTD_T),interp1(data_prof.P_fast,data_prof.T2_fast,data_prof.P_slow),'.');
+        [Puniq, ia] = unique(data_prof.P_fast, 'stable');
+        p3(end+1) = plot(data_prof.(param.CTD_T), interp1(Puniq, data_prof.T2_fast(ia), data_prof.P_slow), '.');
+        % L.Noël: previously, but problems of duplicates met on some profiles: p3(end+1)=plot(data_prof.(param.CTD_T),interp1(data_prof.P_fast,data_prof.T2_fast,data_prof.P_slow),'.');
         leg3{end+1}='T2';
     end 
     plot(get(gca,'XLim'),get(gca,'XLim'),'--k','LineWidth',1)
