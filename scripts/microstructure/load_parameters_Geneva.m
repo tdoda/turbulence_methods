@@ -300,667 +300,99 @@ elseif strcmp(date,'20250822_down')
     param.SNname='310';
     param.info.prof_dir = 'down';
 %**************************************************************************
+% 2026-07-31
 %**************************************************************************
-% 2026 0731
-%**************************************************************************
-%**************************************************************************
-
-elseif strcmp(date,'20260731_DAT_005_D') 
-    param.folder = fullfile(general_data_folder,'20260731', 'Level0');
-    param.filename_list={'DAT_005'};
-
-    param.logbook = 'Logbook_20260731' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP_DAT_005'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=true;
-    param.config.uC1=false;
-    param.config.uC2=false;
-    
-    param.SNname='310';
-    param.info.prof_dir = 'down';
-    %**************************************************************************
-
-
-elseif strcmp(date,'20260731_DAT_006_U') 
-    param.folder = fullfile(general_data_folder,'20260731', 'Level0');
-    param.filename_list={'DAT_006'};
-
-    param.logbook = 'Logbook_20260731' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP_DAT_006'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=true;
-    param.config.uC1=false;
-    param.config.uC2=false;
-    
-    param.SNname='310';
-    param.info.prof_dir = 'up';
-
+elseif strcmp(date,'20260731_D')
+    param = set_group(param,general_data_folder,'20260731',{'DAT_005'},'SETUP_DAT_005','down','offset',true,false);
+elseif strcmp(date,'20260731_U')
+    param = set_group(param,general_data_folder,'20260731',{'DAT_006'},'SETUP_DAT_006','up','cond',true,false);
 
 %**************************************************************************
+% 2026-08-05 (down only, but two different cfg files, see note 2)
 %**************************************************************************
-% 2026 08 05
+elseif strcmp(date,'20260805_D_group1')
+    param = set_group(param,general_data_folder,'20260805',{'DAT_008'},'SETUP_DAT_008','down','offset',true,false);
+elseif strcmp(date,'20260805_D_group2')
+    param = set_group(param,general_data_folder,'20260805',{'DAT_009'},'SETUP_DAT_009','down','offset',true,false);
+
 %**************************************************************************
+% 2026-08-12/13 (24 h)
 %**************************************************************************
+elseif strcmp(date,'2026081213_U')
+    param = set_group(param,general_data_folder,'2026081213', ...
+        {'DAT_023','DAT_024','DAT_026','DAT_027','DAT_028','DAT_029','DAT_033','DAT_034'}, ...
+        'SETUP_UP','up','cond',false,true);
+elseif strcmp(date,'2026081213_D')
+    param = set_group(param,general_data_folder,'2026081213', ...
+        {'DAT_020','DAT_030','DAT_031','DAT_032','DAT_035'}, ...
+        'SETUP_DOWN','down','offset',false,true);
 
-elseif strcmp(date,'20260805_down_group1') 
-    param.folder = fullfile(general_data_folder,'20260805', 'Level0');
-    param.filename_list={'DAT_008'};
+%**************************************************************************
+% 2026-08-19 (down only)
+%**************************************************************************
+elseif strcmp(date,'20260819_D')
+    param = set_group(param,general_data_folder,'20260819',{'DAT_036'},'SETUP_DOWN','down','offset',false,true);
 
-    param.logbook = 'Logbook_20260805' ;
+%**************************************************************************
+% 2026-08-25/26 (up only)
+%**************************************************************************
+elseif strcmp(date,'2026082526_U')
+    param = set_group(param,general_data_folder,'2026082526', ...
+        {'DAT_039','DAT_040','DAT_041','DAT_042','DAT_043','DAT_044','DAT_045','DAT_046'}, ...
+        'SETUP','up','cond',false,true);
 
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP_DAT_008'; % without the extension .cfg
+%**************************************************************************
+% 2026-10-14 (up only)
+%**************************************************************************
+elseif strcmp(date,'20261014_U')
+    param = set_group(param,general_data_folder,'20261014',{'DAT_053','DAT_054'},'SETUP','up','cond',false,true);
 
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=true;
-    param.config.uC1=false;
-    param.config.uC2=false;
-    
-    param.SNname='310';
-    param.info.prof_dir = 'down';
-    %**************************************************************************
+%**************************************************************************
+% 2026-10-27 (prof_dir = down in your old entries, see note 1)
+%**************************************************************************
+elseif strcmp(date,'20261027_D')
+    param = set_group(param,general_data_folder,'20261027',{'DAT_057','DAT_058'},'SETUP','down','offset',false,true);
 
-
-elseif strcmp(date,'20260805_down_group2') 
-    param.folder = fullfile(general_data_folder,'20260805', 'Level0');
-    param.filename_list={'DAT_009'};
-
-    param.logbook = 'Logbook_20260805' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP_DAT_009'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=true;
-    param.config.uC1=false;
-    param.config.uC2=false;
-    
-    param.SNname='310';
-    param.info.prof_dir = 'down';
+%**************************************************************************
+% 2026-11-05 (prof_dir = down in your old entries, see note 1)
+%**************************************************************************
+elseif strcmp(date,'20261105_D')
+    param = set_group(param,general_data_folder,'20261105',{'DAT_060','DAT_061','DAT_062'},'SETUP','down','offset',false,true);
 
 
 %**************************************************************************
+% 2026-11-11
 %**************************************************************************
-% 24hrs, 12 13 august 2026
+elseif strcmp(date,'20261111_D')
+    param = set_group(param,general_data_folder,'20261111',{'DAT_064'},'SETUP','down','offset',true,false);
+elseif strcmp(date,'20261111_U')
+    param = set_group(param,general_data_folder,'20261111',{'DAT_065'},'SETUP','up','cond',true,false);
 
-% profiles UP: SETUP_UP
-% profiles down: SETUP_DOWN
-%**************************************************************************
-%**************************************************************************
 
-elseif strcmp(date,'2026081213_DAT_020_D') 
-    param.folder = fullfile(general_data_folder,'2026081213', 'Level0');
-    param.filename_list={'DAT_020'};
 
-    param.logbook = 'Logbook_2026081213' ;
 
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP_DOWN'; % without the extension .cfg
 
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'down';
-    param.atm_press_method= 'offset';
-
-
-    %**************************************************************************
-
-elseif strcmp(date,'2026081213_DAT_023_U') 
-    param.folder = fullfile(general_data_folder,'2026081213', 'Level0');
-    param.filename_list={'DAT_023'};
-
-    param.logbook = 'Logbook_2026081213' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP_UP'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'up';
-    param.atm_press_method= 'cond';
-
-
-    %**************************************************************************
-
-elseif strcmp(date,'2026081213_DAT_024_U') 
-    param.folder = fullfile(general_data_folder,'2026081213', 'Level0');
-    param.filename_list={'DAT_024'};
-
-    param.logbook = 'Logbook_2026081213' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP_UP'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'up';
-    param.atm_press_method= 'cond';
-
-
-    %**************************************************************************
-elseif strcmp(date,'2026081213_DAT_026_U') 
-    param.folder = fullfile(general_data_folder,'2026081213', 'Level0');
-    param.filename_list={'DAT_026'};
-
-    param.logbook = 'Logbook_2026081213' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP_UP'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'up';
-    param.atm_press_method= 'cond';
-
-
-    %**************************************************************************
-elseif strcmp(date,'2026081213_DAT_027_U') 
-    param.folder = fullfile(general_data_folder,'2026081213', 'Level0');
-    param.filename_list={'DAT_027'};
-
-    param.logbook = 'Logbook_2026081213' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP_UP'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'up';
-    param.atm_press_method= 'cond';
-
-
-    %**************************************************************************
-
-elseif strcmp(date,'2026081213_DAT_028_U') 
-    param.folder = fullfile(general_data_folder,'2026081213', 'Level0');
-    param.filename_list={'DAT_028'};
-
-    param.logbook = 'Logbook_2026081213' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP_UP'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'up';
-    param.atm_press_method= 'cond';
-
-
-    %**************************************************************************
-
-elseif strcmp(date,'2026081213_DAT_029_U') 
-    param.folder = fullfile(general_data_folder,'2026081213', 'Level0');
-    param.filename_list={'DAT_029'};
-
-    param.logbook = 'Logbook_2026081213' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP_UP'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'up';
-    param.atm_press_method= 'cond';
-
-
-    %**************************************************************************
-
-
-elseif strcmp(date,'2026081213_DAT_030_D') 
-    param.folder = fullfile(general_data_folder,'2026081213', 'Level0');
-    param.filename_list={'DAT_030'};
-
-    param.logbook = 'Logbook_2026081213' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP_DOWN'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'down';
-    param.atm_press_method= 'offset';
-
-
-    %**************************************************************************
-
-elseif strcmp(date,'2026081213_DAT_031_D') 
-    param.folder = fullfile(general_data_folder,'2026081213', 'Level0');
-    param.filename_list={'DAT_031'};
-
-    param.logbook = 'Logbook_2026081213' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP_DOWN'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'down';
-    param.atm_press_method= 'offset';
-
-
-    %**************************************************************************
-
-elseif strcmp(date,'2026081213_DAT_032_D') 
-    param.folder = fullfile(general_data_folder,'2026081213', 'Level0');
-    param.filename_list={'DAT_032'};
-
-    param.logbook = 'Logbook_2026081213' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP_DOWN'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'down';
-    param.atm_press_method= 'offset';
-
-
-    %**************************************************************************
-
-elseif strcmp(date,'2026081213_DAT_033_U') 
-    param.folder = fullfile(general_data_folder,'2026081213', 'Level0');
-    param.filename_list={'DAT_033'};
-
-    param.logbook = 'Logbook_2026081213' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP_UP'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'up';
-    param.atm_press_method= 'cond';
-
-    %**************************************************************************
-
-elseif strcmp(date,'2026081213_DAT_034_U') 
-    param.folder = fullfile(general_data_folder,'2026081213', 'Level0');
-    param.filename_list={'DAT_034'};
-
-    param.logbook = 'Logbook_2026081213' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP_UP'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'up';
-    param.atm_press_method= 'cond';
-
-    %**************************************************************************
-
-elseif strcmp(date,'2026081213_DAT_035_D') 
-    param.folder = fullfile(general_data_folder,'2026081213', 'Level0');
-    param.filename_list={'DAT_035'};
-
-    param.logbook = 'Logbook_2026081213' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP_DOWN'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'down';
-    param.atm_press_method= 'offset';
-%**************************************************************************
-%**************************************************************************
-% 20260819, morning with easterly wind, only down
-%**************************************************************************
 %**************************************************************************
 
-elseif strcmp(date,'20260819_DAT_036_D') 
-    param.folder = fullfile(general_data_folder,'20260819', 'Level0');
-    param.filename_list={'DAT_036'};
-
-    param.logbook = 'Logbook_20260819' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP_DOWN'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'down';
-    param.atm_press_method= 'offset';
-
-%**************************************************************************
-%**************************************************************************
-% 2026082526
-%**************************************************************************
-%**************************************************************************
-elseif strcmp(date,'2026082526_DAT_039_U') 
-    param.folder = fullfile(general_data_folder,'2026082526', 'Level0');
-    param.filename_list={'DAT_039'};
-
-    param.logbook = 'Logbook_2026082526' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'up';
-    param.atm_press_method= 'cond';
-
-%**************************************************************************
-%**************************************************************************
-elseif strcmp(date,'2026082526_DAT_040_U') 
-    param.folder = fullfile(general_data_folder,'2026082526', 'Level0');
-    param.filename_list={'DAT_040'};
-
-    param.logbook = 'Logbook_2026082526' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'up';
-    param.atm_press_method= 'cond';
-
-%**************************************************************************
-%**************************************************************************
-elseif strcmp(date,'2026082526_DAT_041_U') 
-    param.folder = fullfile(general_data_folder,'2026082526', 'Level0');
-    param.filename_list={'DAT_041'};
-
-    param.logbook = 'Logbook_2026082526' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'up';
-    param.atm_press_method= 'cond';
-
-%**************************************************************************
-%**************************************************************************
-elseif strcmp(date,'2026082526_DAT_042_U') 
-    param.folder = fullfile(general_data_folder,'2026082526', 'Level0');
-    param.filename_list={'DAT_042'};
-
-    param.logbook = 'Logbook_2026082526' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'up';
-    param.atm_press_method= 'cond';
-
-%**************************************************************************
-%**************************************************************************
-elseif strcmp(date,'2026082526_DAT_043_U') 
-    param.folder = fullfile(general_data_folder,'2026082526', 'Level0');
-    param.filename_list={'DAT_043'};
-
-    param.logbook = 'Logbook_2026082526' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'up';
-    param.atm_press_method= 'cond';
-
-%**************************************************************************
-%**************************************************************************
-elseif strcmp(date,'2026082526_DAT_044_U') 
-    param.folder = fullfile(general_data_folder,'2026082526', 'Level0');
-    param.filename_list={'DAT_044'};
-
-    param.logbook = 'Logbook_2026082526' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'up';
-    param.atm_press_method= 'cond';
-
-%**************************************************************************
-%**************************************************************************
-elseif strcmp(date,'2026082526_DAT_045_U') 
-    param.folder = fullfile(general_data_folder,'2026082526', 'Level0');
-    param.filename_list={'DAT_045'};
-
-    param.logbook = 'Logbook_2026082526' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'up';
-    param.atm_press_method= 'cond';
-
-%**************************************************************************
-%**************************************************************************
-elseif strcmp(date,'2026082526_DAT_046_U') 
-    param.folder = fullfile(general_data_folder,'2026082526', 'Level0');
-    param.filename_list={'DAT_046'};
-
-    param.logbook = 'Logbook_2026082526' ;
-
-    % Set P offset and sh probe sensitivity
-    % param.offset_P=-0.33;
-    % Use shear sensitivities specified in config file: 
-    param.cfgfile = 'SETUP'; % without the extension .cfg
-
-    param.config.T1=true;
-    param.config.T2=true;
-    param.config.S1=true;
-    param.config.S2=false;
-    param.config.uC1=true;
-    param.config.uC2=false;
-
-    param.SNname='310';
-    param.info.prof_dir = 'up';
-    param.atm_press_method= 'cond';
-
-%**************************************************************************
-%**************************************************************************
-
-%**************************************************************************
-%**************************************************************************
-%
-%**************************************************************************
-%**************************************************************************
-
+else
+    error('Unknown campaign key: %s',date)
 end
 
 end
 
+function param = set_group(param,general_data_folder,campaign,files,cfg,dir,atm,S2,uC1)
+%SET_GROUP Common settings for a group of files of one campaign and one direction.
+param.folder = fullfile(general_data_folder,campaign,'Level0');
+param.filename_list = files;
+param.logbook = ['Logbook_',campaign];
+param.cfgfile = cfg;            % without the extension .cfg
+param.config.T1 = true;
+param.config.T2 = true;
+param.config.S1 = true;
+param.config.S2 = S2;
+param.config.uC1 = uC1;
+param.config.uC2 = false;
+param.SNname = '310';
+param.info.prof_dir = dir;
+param.atm_press_method = atm;
+end
