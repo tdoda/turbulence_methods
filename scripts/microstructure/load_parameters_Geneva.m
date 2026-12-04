@@ -15,6 +15,7 @@ function [param] = load_parameters_Geneva(lakename,date,general_data_folder,dire
 % T. Doda, 06.12.2024
 % L. Noël du Payrat 17.08.2026 - Modification, param.info.minKS and param.info.maxKS
 % L. Noël du Payrat 27.08.2026 - Decreased Minimim duration of a profile (30 to 10) and Minimum speed for profile detection (0.1 to 0.05), otherwise the profiles from 2026082526 were not detected.
+% L. Noël du Payrat 01.12.2026 -  search for TODO#01 to update the fil with a new campain 
 
 %% Default values
 
@@ -305,7 +306,7 @@ elseif strcmp(date,'20250822_down')
 elseif strcmp(date,'20260731_D')
     param = set_group(param,general_data_folder,'20260731',{'DAT_005'},'SETUP_DAT_005','down','offset',true,false);
 elseif strcmp(date,'20260731_U')
-    param = set_group(param,general_data_folder,'20260731',{'DAT_006'},'SETUP_DAT_006','up','cond',true,false);
+    param = set_group(param,general_data_folder,'20260731',{'DAT_006'},'SETUP_DAT_006','up', 'offset', true,false);
 
 %**************************************************************************
 % 2026-08-05 (down only, but two different cfg files, see note 2)
@@ -361,16 +362,44 @@ elseif strcmp(date,'20261105_D')
 
 
 %**************************************************************************
-% 2026-11-11
+% 2026-11-11 down and up (showing to chichi)
 %**************************************************************************
 elseif strcmp(date,'20261111_D')
     param = set_group(param,general_data_folder,'20261111',{'DAT_064'},'SETUP','down','offset',true,false);
 elseif strcmp(date,'20261111_U')
     param = set_group(param,general_data_folder,'20261111',{'DAT_065'},'SETUP','up','cond',true,false);
 
+%**************************************************************************
+% 2026-11-27 down only, to be compared with the MicroPOD last profile
+%**************************************************************************
+elseif strcmp(date,'20261127_D')
+    param = set_group(param,general_data_folder,'20261127',{'DAT_066'},'SETUP','down','offset',true,false);
 
 
 
+%**************************************************************************
+% TODO#01: COPY AND FILL FOR EACH NEW CAMPAIN TO POSTPROCESS
+% indicate :
+% - param: keep so, it is the structure in which to store all parameters
+% - general_data_folder: keep so, it is an input (name of thefolder in which you have Level0 data)
+% - campaign: the name of the campaign, e.g. called yyymmdd
+% - files: list of datafiles from this folder to postprocess together/ sharing the same configuration (Up or Down, etc)
+% - cfg: name of the config file to use, in general SETUP.CFG
+% - dir: profiling direction (MUST BE SHARED BY ALL FILES IN THE LIST) 
+% - amt: surface detection method (eg, offset if Downward or S1S2, cond if Upward and S1C1) (WILL SHARED BY ALL FILES IN THE LIST)
+% - S2. and uC1: bool about configuration S2 or C1
+
+% then go to analyse_profiles_local_louise_campaigns.m
+
+%**************************************************************************
+% YYYY_MM_DD, Name
+%**************************************************************************
+
+% elseif strcmp(date,'YYYMMDD_D') % add the line if profiles up where done:
+    %          param = set_group(param, general_data_folder, campaign  , files     ,cfg    ,dir   ,atm     ,S2.  ,uC1  );
+    % example: param = set_group(param, general_data_folder, '20261111',{'DAT_064'},'SETUP','down','offset',true ,false);
+% elseif strcmp(date,'20261111_U') % add the line if profiles up where done:
+    %          param = set_group(param, general_data_folder, '20261111',{'DAT_065'},'SETUP','up'  ,'cond'  ,true ,false);
 
 %**************************************************************************
 
